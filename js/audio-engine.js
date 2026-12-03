@@ -33,7 +33,7 @@
       this.events = [];
       this.durationSec = 10;
       this.isPlaying = false;
-      this.volume = 0.20;
+      this.volume = 0.07;
       this.masterGain = this.ctx.createGain();
       this.masterGain.gain.value = this.volume;
       this.masterGain.connect(this.ctx.destination);
@@ -216,7 +216,7 @@
       this.bgmLoaded = false;
       this.bgmStarted = false;
       this.bgmLoading = false;
-      this.bgmVolume = 0.20; // 20% loop volume
+      this.bgmVolume = 0.07; // Soft background level (~ -23 dB) for dense 16-track MIDI
       this.bgmMuted = false;
       this.sfxMuted = false;
       this.midiArrayBuffer = null;
@@ -302,13 +302,18 @@
           if (mCtx && mCtx.state === 'suspended') {
             mCtx.resume().catch(() => {});
           }
-          this.bgmSynth.setMasterVol(this.bgmMuted ? 0 : this.bgmVolume);
+          const targetVol = this.bgmMuted ? 0 : this.bgmVolume;
+          this.bgmSynth.setMasterVol(targetVol);
           if (this.bgmLoaded) {
             const st = this.bgmSynth.getPlayStatus ? this.bgmSynth.getPlayStatus() : { play: 0 };
             if (!st.play || !this.bgmStarted) {
               this.bgmSynth.playMIDI();
               this.bgmStarted = true;
+              this.bgmSynth.setMasterVol(targetVol);
             }
+          }
+          if (this.bgmSynth.out && this.bgmSynth.out.gain) {
+            this.bgmSynth.out.gain.value = targetVol;
           }
         } catch (e) {}
       } else if (this.fallbackMidi && this.bgmLoaded) {
