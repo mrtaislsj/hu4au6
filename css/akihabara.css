@@ -1,0 +1,1455 @@
+/* ==========================================================================
+   RETRO TECH CLINIC: AKIHABARA '95
+   Big-Production Dual-Aspect Responsive Stylesheet
+   - 4:3 Theater Workbench (iPad & PC)
+   - Vertical Portrait Stack (Phones via @media (max-aspect-ratio: 1/1))
+   ========================================================================== */
+
+:root {
+  --bg-deep: #070b14;
+  --panel-metal: #111724;
+  --panel-metal-hi: #1b2436;
+  --panel-border: rgba(148, 178, 210, 0.22);
+  --crt-bg: #071412;
+  --crt-border: #2a3342;
+  --crt-text: #e6fff2;
+  --crt-accent: #39ff9e;
+  --crt-amber: #ffbe3b;
+  --crt-cyan: #00e5ff;
+  --crt-pink: #ff3cac;
+  --crt-gold: #ffd700;
+  --text-main: #edf4ff;
+  --text-muted: #93a7c2;
+  --chip-bg: #171c28;
+  --chip-foam: #0b0f18;
+  --shelf-led: rgba(255, 224, 150, 0.24);
+  --shift-accent: #39ff9e;
+  --shift-secondary: #ffb84d;
+  --font-ui: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+body.shift-2 {
+  --shift-accent: #00e5ff;
+  --shift-secondary: #ff3cac;
+}
+
+body.shift-3 {
+  --shift-accent: #ffd700;
+  --shift-secondary: #c084fc;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-ui);
+}
+
+/* ==========================================================================
+   FULL-BLEED RAINY AKIHABARA WINDOW BACKDROP
+   ========================================================================== */
+#akihabara-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   APP SHELL & SCREENS
+   ========================================================================== */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   TITLE SCREEN (AKIHABARA '95 STOREFRONT WORKBENCH)
+   ========================================================================== */
+.title-screen {
+  position: relative;
+  width: min(760px, 96vw);
+  max-height: 94dvh;
+  overflow-y: auto;
+  background: linear-gradient(165deg, rgba(16, 23, 38, 0.94), rgba(9, 13, 24, 0.96));
+  border: 1.5px solid rgba(148, 178, 210, 0.28);
+  border-radius: 20px;
+  padding: 28px 28px 24px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.shop-marquee {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.shop-year-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--crt-amber);
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 190, 59, 0.12);
+  border: 1px solid rgba(255, 190, 59, 0.35);
+}
+
+.shop-title {
+  margin: 4px 0 0;
+  font-size: clamp(24px, 4.2vw, 40px);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  color: #f8fbff;
+  text-shadow: 0 2px 18px rgba(57, 255, 158, 0.32);
+}
+
+.shop-title-zh {
+  font-size: clamp(16px, 2.5vw, 22px);
+  font-weight: 700;
+  color: var(--crt-accent);
+  letter-spacing: 0.12em;
+}
+
+.unit-banner {
+  width: 100%;
+  background: rgba(7, 20, 18, 0.85);
+  border: 1px solid rgba(57, 255, 158, 0.3);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.unit-banner-title {
+  font-size: clamp(15px, 2.2vw, 19px);
+  font-weight: 800;
+  color: #e6fff2;
+  margin-bottom: 4px;
+}
+
+.unit-banner-sub {
+  font-size: 13px;
+  color: #9ed7bc;
+}
+
+.loop-steps-preview {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.step-card {
+  background: rgba(24, 32, 48, 0.72);
+  border: 1px solid rgba(148, 178, 210, 0.18);
+  border-radius: 12px;
+  padding: 10px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.step-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--crt-amber);
+}
+
+.step-icon {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.step-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.step-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.title-options-row {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(12, 17, 28, 0.72);
+  border-radius: 12px;
+  border: 1px solid rgba(148, 178, 210, 0.16);
+}
+
+.mode-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.segmented-control {
+  display: inline-flex;
+  background: #0a0e17;
+  border-radius: 9px;
+  padding: 3px;
+  border: 1px solid rgba(148, 178, 210, 0.2);
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.seg-btn.active {
+  background: #1e3a34;
+  color: #6dffb8;
+  box-shadow: inset 0 0 0 1px rgba(57, 255, 158, 0.4);
+}
+
+.title-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  width: 100%;
+}
+
+.btn-primary,
+.btn-secondary {
+  border: none;
+  border-radius: 12px;
+  font-family: var(--font-ui);
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.18s ease, background 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #27d982, #129c59);
+  color: #041c10;
+  padding: 14px 32px;
+  font-size: 17px;
+  box-shadow: 0 6px 22px rgba(39, 217, 130, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(39, 217, 130, 0.5);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-secondary {
+  background: linear-gradient(180deg, #243047, #171f30);
+  color: #e2eeff;
+  padding: 13px 22px;
+  font-size: 15px;
+  border: 1px solid rgba(148, 178, 210, 0.3);
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(180deg, #2d3c59, #1d273c);
+  transform: translateY(-1px);
+}
+
+.title-footer-stats {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.title-footer-stats strong {
+  color: var(--crt-gold);
+}
+
+/* ==========================================================================
+   MAIN 4:3 THEATER WORKBENCH FRAME (iPad & PC Landscape)
+   ========================================================================== */
+.workbench-frame {
+  width: min(1240px, 100%);
+  height: 100%;
+  max-height: 920px;
+  background: linear-gradient(180deg, rgba(15, 21, 34, 0.92), rgba(10, 14, 24, 0.95));
+  border: 1.5px solid var(--panel-border);
+  border-radius: 16px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 8px;
+  gap: 8px;
+}
+
+/* ---------- Top Workbench Control Bar ---------- */
+.bench-topbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  background: rgba(9, 13, 22, 0.85);
+  border: 1px solid rgba(148, 178, 210, 0.16);
+  border-radius: 10px;
+}
+
+.topbar-left,
+.topbar-center,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-chip {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--shift-accent);
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(57, 255, 158, 0.08);
+  border: 1px solid rgba(57, 255, 158, 0.25);
+  white-space: nowrap;
+}
+
+.shift-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.hud-pill {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: rgba(25, 34, 52, 0.9);
+  border: 1px solid rgba(148, 178, 210, 0.22);
+  color: #dce9ff;
+  white-space: nowrap;
+}
+
+.hud-pill.combo-active {
+  background: linear-gradient(90deg, rgba(168, 114, 10, 0.55), rgba(255, 215, 0, 0.25));
+  border-color: var(--crt-gold);
+  color: #fff2a6;
+  animation: comboPulse 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes comboPulse {
+  from { box-shadow: 0 0 6px rgba(255, 215, 0, 0.25); }
+  to   { box-shadow: 0 0 14px rgba(255, 215, 0, 0.65); }
+}
+
+.icon-btn {
+  border: 1px solid rgba(148, 178, 210, 0.24);
+  background: rgba(24, 33, 50, 0.85);
+  color: #dce9ff;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.icon-btn:hover {
+  background: rgba(36, 49, 74, 0.95);
+  border-color: rgba(148, 178, 210, 0.45);
+}
+
+.icon-btn.muted {
+  opacity: 0.52;
+  color: #94a3b8;
+}
+
+.mobile-shelf-trigger {
+  display: none;
+}
+
+/* ---------- Top Deck: Oscilloscope CRT (Left) + Glass Display Shelf (Right) ---------- */
+.bench-top-deck {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.72fr) minmax(270px, 1fr);
+  gap: 8px;
+  min-height: 158px;
+}
+
+/* --- Shop Oscilloscope CRT --- */
+.crt-monitor {
+  position: relative;
+  background: radial-gradient(ellipse at 50% 35%, #0c2620 0%, #061311 72%, #030a09 100%);
+  border: 3px solid var(--crt-border);
+  border-radius: 14px;
+  padding: 10px 14px 12px;
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.88), inset 0 0 12px rgba(57, 255, 158, 0.10);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  overflow: hidden;
+}
+
+/* Subtle CRT scanline sheen */
+.crt-monitor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.018) 0px,
+    rgba(255, 255, 255, 0.018) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+}
+
+.crt-monitor.diagnostic-mode {
+  background: radial-gradient(ellipse at 50% 35%, #2b1d08 0%, #170e04 75%, #0d0702 100%);
+  border-color: #6b4c1a;
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.88), inset 0 0 14px rgba(255, 190, 59, 0.16);
+}
+
+.crt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  z-index: 1;
+}
+
+.crt-meta-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.crt-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(57, 255, 158, 0.14);
+  color: var(--crt-accent);
+  border: 1px solid rgba(57, 255, 158, 0.32);
+}
+
+.crt-topic-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: rgba(0, 229, 255, 0.12);
+  color: #8ceeff;
+  border: 1px solid rgba(0, 229, 255, 0.28);
+}
+
+.crt-monitor.diagnostic-mode .crt-tag {
+  background: rgba(255, 190, 59, 0.18);
+  color: #ffd166;
+  border-color: rgba(255, 190, 59, 0.45);
+}
+
+#oscilloscope-canvas {
+  width: 148px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.32);
+}
+
+.crt-prompt-area {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.crt-prompt-text {
+  margin: 0;
+  font-size: clamp(15px, 1.85vw, 20px);
+  font-weight: 700;
+  line-height: 1.44;
+  color: var(--crt-text);
+  text-shadow: 0 0 10px rgba(57, 255, 158, 0.25);
+}
+
+.crt-prompt-text.standby {
+  color: #9be8c0;
+  font-size: clamp(14px, 1.6vw, 17px);
+}
+
+.crt-diagnostic-box {
+  background: rgba(255, 184, 56, 0.13);
+  border-left: 3px solid var(--crt-amber);
+  border-radius: 6px;
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  animation: fadeSlideUp 0.22s ease;
+}
+
+.crt-diagnostic-text {
+  font-size: clamp(12.5px, 1.35vw, 14.5px);
+  line-height: 1.4;
+  color: #ffe8a3;
+  font-weight: 600;
+}
+
+.crt-diagnostic-text strong {
+  color: #ffd166;
+}
+
+.crt-next-btn {
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 215, 0, 0.6);
+  background: linear-gradient(180deg, #f5b926, #c9850c);
+  color: #1c1002;
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 13px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.crt-next-btn:hover {
+  filter: brightness(1.08);
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Illuminated Akihabara Glass Display Shelf (20-Slot Live Case) --- */
+.glass-shelf-panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(28, 34, 48, 0.88), rgba(14, 18, 28, 0.96));
+  border: 1.5px solid rgba(255, 224, 150, 0.26);
+  border-radius: 14px;
+  padding: 7px 9px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow: hidden;
+  box-shadow: inset 0 12px 24px rgba(255, 222, 145, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+/* Warm museum glass diagonal reflection */
+.glass-shelf-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.07) 0%, transparent 34%, transparent 64%, rgba(255, 255, 255, 0.03) 100%);
+  pointer-events: none;
+}
+
+.shelf-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffe7a8;
+  letter-spacing: 0.04em;
+  z-index: 1;
+}
+
+.shelf-header span:last-child {
+  font-family: var(--font-mono);
+  color: #93c5fd;
+}
+
+.shelf-grid-live {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 4px;
+  z-index: 1;
+}
+
+.shelf-slot {
+  position: relative;
+  background: rgba(8, 12, 20, 0.72);
+  border: 1px solid rgba(148, 178, 210, 0.14);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px;
+  min-height: 29px;
+  cursor: default;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  overflow: hidden;
+}
+
+.shelf-slot canvas {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.shelf-slot.current-target {
+  border-color: var(--shift-accent);
+  box-shadow: 0 0 8px rgba(57, 255, 158, 0.35);
+}
+
+.shelf-slot.unlocked {
+  background: radial-gradient(circle at 50% 25%, rgba(255, 224, 145, 0.18), rgba(14, 22, 34, 0.88));
+  border-color: rgba(255, 224, 145, 0.38);
+  cursor: pointer;
+}
+
+.shelf-slot.unlocked:hover {
+  transform: scale(1.1);
+  z-index: 3;
+  border-color: #ffe88a;
+  box-shadow: 0 0 12px rgba(255, 224, 145, 0.5);
+}
+
+.shelf-slot.gold-foil {
+  background: radial-gradient(circle at 50% 25%, rgba(255, 215, 0, 0.34), rgba(40, 28, 6, 0.92));
+  border-color: #ffd700;
+  box-shadow: 0 0 9px rgba(255, 215, 0, 0.42);
+}
+
+.shelf-slot.patched::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffbe3b;
+}
+
+.shelf-slot.gold-foil::after {
+  content: "★";
+  position: absolute;
+  top: 0px;
+  right: 2px;
+  font-size: 8px;
+  color: #ffe066;
+  line-height: 1;
+}
+
+/* ---------- Middle Stage: ESD Repair Mat Canvas ---------- */
+.workbench-stage-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 205px;
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1.5px solid rgba(110, 210, 200, 0.24);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.65);
+}
+
+#workbench-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.device-nameplate {
+  position: absolute;
+  top: 10px;
+  left: 84px;
+  background: rgba(8, 14, 22, 0.84);
+  border: 1px solid rgba(148, 178, 210, 0.26);
+  border-radius: 10px;
+  padding: 6px 12px;
+  pointer-events: none;
+  max-width: calc(100% - 170px);
+}
+
+.nameplate-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #f2f8ff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nameplate-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--crt-amber);
+  background: rgba(255, 190, 59, 0.14);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.nameplate-symptom {
+  font-size: 11.5px;
+  color: #9ec5d6;
+  margin-top: 2px;
+}
+
+.bench-action-overlay {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  display: flex;
+  gap: 8px;
+  z-index: 4;
+}
+
+.bench-quick-btn {
+  border: 1px solid rgba(57, 255, 158, 0.55);
+  background: rgba(8, 28, 22, 0.92);
+  color: #6dffb8;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 800;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: transform 0.14s ease, background 0.15s ease;
+}
+
+.bench-quick-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(14, 48, 38, 0.96);
+}
+
+.bench-quick-btn.gold-btn {
+  border-color: #ffd700;
+  background: linear-gradient(180deg, #eab308, #b47806);
+  color: #1c1202;
+}
+
+/* ---------- Bottom Stage: Anti-Static Parts Tray (4 DIP Microchips) ---------- */
+.parts-tray {
+  flex: 0 0 auto;
+  background: radial-gradient(circle at 50% 0%, #151b29 0%, var(--chip-foam) 100%);
+  border: 1.5px solid rgba(148, 178, 210, 0.2);
+  border-radius: 13px;
+  padding: 8px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tray-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 700;
+  padding: 0 2px;
+}
+
+.tray-hint {
+  color: var(--shift-accent);
+}
+
+.chip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Realistic Chunky Tactile DIP Microchip Card */
+.dip-chip-card {
+  position: relative;
+  border: 1.5px solid #3c465c;
+  background: linear-gradient(180deg, #212838 0%, #141924 100%);
+  border-radius: 9px;
+  padding: 10px 10px 10px 13px;
+  margin: 4px 0;
+  min-height: 76px;
+  color: #f4f8ff;
+  font-family: var(--font-ui);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.18s ease;
+  touch-action: none;
+}
+
+/* Metallic silver DIP legs top & bottom! */
+.dip-chip-card::before,
+.dip-chip-card::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  height: 5px;
+  background-image: repeating-linear-gradient(
+    to right,
+    #cbd5e1 0px,
+    #cbd5e1 6px,
+    transparent 6px,
+    transparent 15px
+  );
+  pointer-events: none;
+}
+
+.dip-chip-card::before { top: -6px; }
+.dip-chip-card::after  { bottom: -6px; }
+
+.dip-chip-card:hover:not(:disabled):not(.chip-locked) {
+  transform: translateY(-3px);
+  border-color: var(--shift-accent);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55), 0 0 14px rgba(57, 255, 158, 0.24);
+}
+
+.dip-chip-card:active:not(:disabled):not(.chip-locked) {
+  transform: translateY(0px) scale(0.985);
+}
+
+.dip-chip-card.chip-locked {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.dip-chip-card.chip-shorted {
+  opacity: 0.46;
+  border-color: #ff3cac;
+  background: linear-gradient(180deg, #2b1523, #1a0d16);
+  cursor: not-allowed;
+}
+
+.dip-chip-card.chip-shorted .chip-text {
+  text-decoration: line-through;
+  color: #f9a8d4;
+}
+
+.dip-chip-card.chip-correct {
+  border-color: #39ff9e;
+  background: linear-gradient(180deg, #133827, #0b2418);
+  box-shadow: 0 0 18px rgba(57, 255, 158, 0.45);
+}
+
+.dip-chip-card.dragging-source {
+  opacity: 0.35;
+}
+
+.chip-notch {
+  position: absolute;
+  left: -1px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 16px;
+  background: var(--chip-foam);
+  border-radius: 0 8px 8px 0;
+  border: 1px solid #3c465c;
+  border-left: none;
+}
+
+.chip-key-col {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.chip-key-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #323e56, #1d2536);
+  border: 1.5px solid rgba(255, 224, 102, 0.55);
+  color: #ffe066;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chip-ic-code {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  color: #7c8ea8;
+  letter-spacing: 0.03em;
+}
+
+.chip-text {
+  flex: 1;
+  font-size: clamp(12.5px, 1.32vw, 15px);
+  font-weight: 700;
+  line-height: 1.36;
+  color: #f3f7ff;
+  word-break: break-word;
+}
+
+/* ==========================================================================
+   DRAG-AND-DROP FLOATING GHOST CHIP
+   ========================================================================== */
+.drag-ghost-chip {
+  position: fixed;
+  z-index: 1200;
+  pointer-events: none;
+  width: 112px;
+  height: 58px;
+  background: #1b202e;
+  border: 2px solid #ffd700;
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ffe066;
+  font-family: var(--font-mono);
+  font-weight: 900;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65), 0 0 18px rgba(255, 215, 0, 0.45);
+  transform: translate(-50%, -50%) rotate(-4deg);
+  transition: border-color 0.1s ease, box-shadow 0.1s ease;
+}
+
+.drag-ghost-chip.snap-hot {
+  border-color: #00ff88;
+  color: #00ff88;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65), 0 0 24px rgba(0, 255, 136, 0.72);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.drag-ghost-sub {
+  font-size: 9px;
+  color: #cbd5e1;
+}
+
+/* ==========================================================================
+   SHIFT TRANSITION BANNER OVERLAY
+   ========================================================================== */
+.shift-banner-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(5, 8, 16, 0.76);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  animation: fadeInQuick 0.25s ease;
+}
+
+.shift-banner-card {
+  background: linear-gradient(160deg, rgba(16, 24, 42, 0.96), rgba(9, 12, 22, 0.98));
+  border: 2px solid var(--shift-accent);
+  border-radius: 18px;
+  padding: 24px 36px;
+  text-align: center;
+  box-shadow: 0 0 42px rgba(0, 229, 255, 0.28);
+  max-width: 90vw;
+}
+
+.shift-banner-en {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--shift-accent);
+  font-weight: 800;
+}
+
+.shift-banner-zh {
+  font-size: clamp(22px, 4vw, 32px);
+  font-weight: 900;
+  margin: 8px 0 6px;
+  color: #ffffff;
+}
+
+.shift-banner-desc {
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+@keyframes fadeInQuick {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ==========================================================================
+   MODALS: GLASS SHELF INSPECTOR, SHELF DRAWER, END-OF-SHIFT DEBRIEF
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(4, 7, 14, 0.82);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.modal-card {
+  width: min(760px, 96vw);
+  max-height: 92dvh;
+  background: linear-gradient(170deg, #131b2c, #0b101c);
+  border: 1.5px solid rgba(148, 178, 210, 0.3);
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(148, 178, 210, 0.16);
+  background: rgba(8, 12, 22, 0.65);
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #f8fbff;
+}
+
+.modal-close-btn {
+  border: 1px solid rgba(148, 178, 210, 0.25);
+  background: rgba(30, 41, 59, 0.8);
+  color: #e2e8f0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 16px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Full Collector's Shelf Modal Grid */
+.shelf-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+  gap: 10px;
+}
+
+.shelf-dex-card {
+  background: rgba(14, 21, 35, 0.86);
+  border: 1px solid rgba(148, 178, 210, 0.2);
+  border-radius: 12px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  cursor: default;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.shelf-dex-card.unlocked {
+  background: radial-gradient(circle at 50% 20%, rgba(255, 224, 145, 0.14), rgba(14, 21, 35, 0.94));
+  border-color: rgba(255, 224, 145, 0.36);
+  cursor: pointer;
+}
+
+.shelf-dex-card.unlocked:hover {
+  transform: translateY(-2px);
+  border-color: #ffe066;
+}
+
+.shelf-dex-card.gold-foil {
+  border-color: #ffd700;
+  box-shadow: 0 0 14px rgba(255, 215, 0, 0.25);
+}
+
+.shelf-dex-card canvas {
+  width: 68px;
+  height: 68px;
+}
+
+.shelf-dex-name {
+  font-size: 12px;
+  font-weight: 800;
+  color: #eff6ff;
+  line-height: 1.25;
+}
+
+.shelf-dex-meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* Single Device Close-Up Inspector Modal */
+.inspector-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+#inspector-canvas {
+  width: 280px;
+  height: 240px;
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 45%, #16333a 0%, #0a1520 100%);
+  border: 1.5px solid rgba(255, 224, 145, 0.32);
+}
+
+.inspector-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.inspector-note {
+  font-size: 14px;
+  color: #cbd5e1;
+  line-height: 1.55;
+  max-width: 520px;
+  margin: 0;
+}
+
+/* End-of-Shift Debrief Plaque & Diagnostic Study Log */
+.debrief-plaque {
+  background: radial-gradient(circle at 50% 20%, rgba(255, 215, 0, 0.16), rgba(14, 21, 35, 0.96));
+  border: 2px solid var(--crt-gold);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+}
+
+.rank-letter {
+  font-family: var(--font-mono);
+  font-size: 42px;
+  font-weight: 900;
+  color: #ffe066;
+  line-height: 1;
+  text-shadow: 0 0 22px rgba(255, 215, 0, 0.55);
+}
+
+.rank-title {
+  font-size: 19px;
+  font-weight: 900;
+  color: #ffffff;
+  margin-top: 6px;
+}
+
+.debrief-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.stat-box {
+  background: rgba(15, 23, 38, 0.85);
+  border: 1px solid rgba(148, 178, 210, 0.2);
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.stat-val {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--crt-accent);
+}
+
+.stat-lbl {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.debrief-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.tab-btn {
+  flex: 1;
+  border: 1px solid rgba(148, 178, 210, 0.24);
+  background: rgba(20, 29, 46, 0.8);
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 13px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: rgba(31, 61, 52, 0.9);
+  border-color: var(--crt-accent);
+  color: #86ffca;
+}
+
+.study-log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.log-item {
+  background: rgba(13, 19, 32, 0.9);
+  border: 1px solid rgba(148, 178, 210, 0.2);
+  border-left: 4px solid var(--crt-accent);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.log-item.had-short {
+  border-left-color: var(--crt-pink);
+}
+
+.log-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.log-item-q {
+  font-size: 14px;
+  font-weight: 700;
+  color: #f4f8ff;
+  line-height: 1.4;
+}
+
+.log-item-ans {
+  font-size: 13px;
+  color: #6dffb8;
+  font-weight: 700;
+}
+
+.log-item-exp {
+  font-size: 12.5px;
+  color: #fde68a;
+  line-height: 1.45;
+  background: rgba(255, 190, 59, 0.08);
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+/* Subtle Toast Notification */
+.bench-toast {
+  position: fixed;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1100;
+  background: rgba(12, 22, 34, 0.95);
+  border: 1.5px solid var(--crt-amber);
+  color: #ffe8a3;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 8px 16px;
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  animation: fadeSlideUp 0.2s ease;
+}
+
+/* ==========================================================================
+   DUAL-ASPECT RESPONSIVE LAYOUT: VERTICAL PHONE / PORTRAIT STACK
+   ========================================================================== */
+@media (max-aspect-ratio: 1/1), (max-width: 780px) {
+  .app-shell {
+    padding: 5px;
+  }
+
+  .workbench-frame {
+    padding: 6px;
+    gap: 6px;
+    border-radius: 12px;
+    max-height: none;
+  }
+
+  .bench-topbar {
+    padding: 4px 7px;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .shift-badge {
+    display: none;
+  }
+
+  .mobile-shelf-trigger {
+    display: inline-flex;
+  }
+
+  /* Collapse live 20-slot shelf into mobile drawer button so CRT + Canvas + 2x2 Tray have room! */
+  .bench-top-deck {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .glass-shelf-panel {
+    display: none;
+  }
+
+  .crt-monitor {
+    padding: 8px 11px 9px;
+  }
+
+  #oscilloscope-canvas {
+    width: 96px;
+    height: 22px;
+  }
+
+  .crt-prompt-text {
+    font-size: clamp(14px, 3.8vw, 17px);
+    line-height: 1.38;
+  }
+
+  .workbench-stage-wrap {
+    min-height: 175px;
+  }
+
+  .device-nameplate {
+    top: 7px;
+    left: 10px;
+    padding: 4px 9px;
+    max-width: calc(100% - 20px);
+  }
+
+  .nameplate-title {
+    font-size: 12px;
+  }
+
+  .nameplate-symptom {
+    font-size: 10.5px;
+  }
+
+  /* 2x2 DIP Microchip Tray for effortless thumb tapping on phones! */
+  .parts-tray {
+    padding: 7px 7px 8px;
+  }
+
+  .chip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .dip-chip-card {
+    min-height: 68px;
+    padding: 8px 8px 8px 11px;
+    gap: 7px;
+  }
+
+  .chip-key-badge {
+    width: 26px;
+    height: 26px;
+    font-size: 14px;
+  }
+
+  .chip-text {
+    font-size: clamp(12px, 3.3vw, 14px);
+    line-height: 1.3;
+  }
+
+  .loop-steps-preview {
+    grid-template-columns: 1fr;
+  }
+
+  .debrief-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
